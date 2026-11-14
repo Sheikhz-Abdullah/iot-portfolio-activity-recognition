@@ -1,0 +1,227 @@
+{
+  "data_check": {
+    "train windows": 7352,
+    "test windows": 2947,
+    "features": 561,
+    "train people": 21,
+    "test people": 9,
+    "people in both train and test": 0,
+    "missing values": 0,
+    "duplicate rows (train)": 0,
+    "constant features": 0,
+    "feature range": "-1 to 1",
+    "raw signal shape (train)": "(7352, 9, 128)"
+  },
+  "validation_people": [
+    1,
+    3,
+    15,
+    25,
+    27
+  ],
+  "models": {
+    "Random Forest": {
+      "test_accuracy": 0.926,
+      "macro_f1": 0.9242,
+      "f1_per_activity": {
+        "Walking": 0.9283,
+        "Walking Upstairs": 0.9041,
+        "Walking Downstairs": 0.9029,
+        "Sitting": 0.9001,
+        "Standing": 0.9098,
+        "Laying": 1.0
+      },
+      "confusion_matrix": [
+        [
+          479,
+          8,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          36,
+          429,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          21,
+          41,
+          358,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          437,
+          54,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          43,
+          489,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          537
+        ]
+      ]
+    },
+    "1D CNN, 9 channels": {
+      "test_accuracy": 0.9158,
+      "macro_f1": 0.9162,
+      "f1_per_activity": {
+        "Walking": 0.9809,
+        "Walking Upstairs": 0.9421,
+        "Walking Downstairs": 0.949,
+        "Sitting": 0.7975,
+        "Standing": 0.8304,
+        "Laying": 0.9972
+      },
+      "confusion_matrix": [
+        [
+          489,
+          0,
+          7,
+          0,
+          0,
+          0
+        ],
+        [
+          11,
+          423,
+          37,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          419,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          378,
+          106,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          79,
+          453,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          537
+        ]
+      ]
+    },
+    "1D CNN, accelerometer only": {
+      "test_accuracy": 0.9087,
+      "macro_f1": 0.9091,
+      "f1_per_activity": {
+        "Walking": 0.9296,
+        "Walking Upstairs": 0.8838,
+        "Walking Downstairs": 0.9941,
+        "Sitting": 0.7966,
+        "Standing": 0.8503,
+        "Laying": 1.0
+      },
+      "confusion_matrix": [
+        [
+          482,
+          14,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          59,
+          403,
+          4,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          419,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          23,
+          0,
+          374,
+          94,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          69,
+          463,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          537
+        ]
+      ]
+    }
+  },
+  "training_seconds": {
+    "Random Forest": 5.3,
+    "1D CNN, 9 channels": 67.5,
+    "1D CNN, accelerometer only": 60.1
+  },
+  "random_forest_top_features": {
+    "tGravityAcc-mean()-X": 0.0377,
+    "tGravityAcc-min()-X": 0.0313,
+    "tGravityAcc-mean()-Y": 0.0302,
+    "angle(X,gravityMean)": 0.027,
+    "tGravityAcc-energy()-X": 0.0253,
+    "tGravityAcc-min()-Y": 0.0238,
+    "angle(Y,gravityMean)": 0.0228,
+    "tGravityAcc-max()-Y": 0.0227,
+    "tGravityAcc-max()-X": 0.0208,
+    "tGravityAcc-energy()-Y": 0.016
+  }
+}
