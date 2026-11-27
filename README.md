@@ -7,7 +7,7 @@ Group project for an IoT security module. We test how much everyday movement dat
 | Folder | What is inside |
 |---|---|
 | [`notebooks/`](notebooks/) | Three Jupyter notebooks. Open one and choose **Run all**: the training, results and charts appear in order |
-| [`data/`](data/) | Our anonymised Apple Fitness data: the raw export, the cleaned CSV, and a formatted Excel workbook with summaries and a data dictionary |
+| [`data/`](data/) | The two datasets as Excel files: the public dataset (UCI HAR) and our private Apple Fitness dataset, all runs together and one file per run |
 | [`results/`](results/) | Saved metrics and every figure at 3840 x 2160, all produced by the notebooks |
 
 ## Notebooks
@@ -29,9 +29,18 @@ These links open each dataset's official page, which describes the data and link
 - **UCI HAR:** [UCI Machine Learning Repository page](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones) (DOI [10.24432/C54S4K](https://doi.org/10.24432/C54S4K), licence CC BY 4.0). Notebook 1 downloads it automatically.
 - **Endomondo:** [FitRec project page, UC San Diego](https://mcauleylab.ucsd.edu/public_datasets/gdrive/fitrec/FitRec-Project.html) (academic use only). Notebook 3 downloads `endomondoHR.json.gz`.
 
+## Data files
+
+| File | What it is |
+|---|---|
+| [`public_dataset_uci_har.xlsx`](data/public_dataset_uci_har.xlsx) | **Public dataset.** UCI HAR: all 10,299 windows with person, activity, train/test split and the 561 features |
+| [`private_dataset_all_runs.xlsx`](data/private_dataset_all_runs.xlsx) | **Private dataset.** Our 5 Apple Fitness runs together, cleaned, with summaries, quality flags and a data dictionary |
+| [`private_run_1.xlsx`](data/private_run_1.xlsx) to [`private_run_5.xlsx`](data/private_run_5.xlsx) | One file per group member's run: a summary page and every clean reading |
+| [`original/apple_fitness_raw.csv`](data/original/apple_fitness_raw.csv) | The anonymised export exactly as recorded, which the notebooks read |
+
 ## Our dataset
 
-5 sessions, 172 minutes, 19.35 km, 10,246 readings at 1 per second, labelled running or walking.
+5 runs (one per group member), 172 minutes, 19.35 km, 10,246 readings at 1 per second, labelled running or walking.
 
 **Privacy:** no names, device IDs, real coordinates or clock times. Position is stored only as metres from each session's start point, and time only as seconds since the start.
 
